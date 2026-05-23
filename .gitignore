@@ -1,0 +1,6 @@
+.env
+price_history.csv
+__pycache__/
+*.pyc
+.venv/
+venv/
