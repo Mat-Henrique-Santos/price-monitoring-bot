@@ -8,6 +8,7 @@ Python bot that monitors a product price, saves the price history in a CSV file,
 - Sends automatic email alerts
 - Runs on a schedule
 - Saves price history to CSV
+- Validates product URLs against allowed domains
 - Uses environment variables for configuration
 
 ## Tech Stack
@@ -34,6 +35,7 @@ PRODUCT_URL=https://www.amazon.com.br/dp/SEU_PRODUTO_AQUI
 TARGET_PRICE=200.00
 CHECK_EVERY_MINUTES=60
 PRICE_HISTORY_FILE=price_history.csv
+ALLOWED_DOMAINS=amazon.com.br
 
 EMAIL_FROM=seu_email@gmail.com
 EMAIL_PASSWORD=sua_senha_de_app
@@ -41,6 +43,12 @@ EMAIL_TO=seu_email@gmail.com
 ```
 
 For Gmail, use an app password instead of your regular account password.
+
+`ALLOWED_DOMAINS` helps prevent the bot from running with unexpected or suspicious links. You can add more domains separated by commas:
+
+```env
+ALLOWED_DOMAINS=amazon.com.br,mercadolivre.com.br
+```
 
 ## Usage
 

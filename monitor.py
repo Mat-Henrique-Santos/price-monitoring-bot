@@ -5,6 +5,7 @@ import time
 import smtplib
 from datetime import datetime
 from email.mime.text import MIMEText
+from urllib.parse import urlparse
 
 import requests
 import schedule
@@ -18,6 +19,11 @@ URL = os.getenv("PRODUCT_URL", "")
 TARGET_PRICE = float(os.getenv("TARGET_PRICE", "0"))
 CHECK_EVERY_MINUTES = int(os.getenv("CHECK_EVERY_MINUTES", "60"))
 PRICE_HISTORY_FILE = os.getenv("PRICE_HISTORY_FILE", "price_history.csv")
+ALLOWED_DOMAINS = [
+    domain.strip().lower()
+    for domain in os.getenv("ALLOWED_DOMAINS", "").split(",")
+    if domain.strip()
+]
 
 EMAIL_FROM = os.getenv("EMAIL_FROM", "")
 EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD", "")
@@ -40,6 +46,25 @@ def parse_price(text):
         raise ValueError(f"Preco invalido: {text}")
 
     return int(digits) / 100
+
+
+def validate_product_url():
+    parsed_url = urlparse(URL)
+    domain = parsed_url.netloc.lower()
+
+    if parsed_url.scheme not in ("http", "https"):
+        raise ValueError("PRODUCT_URL deve comecar com http ou https.")
+
+    if not domain:
+        raise ValueError("PRODUCT_URL invalida.")
+
+    if ALLOWED_DOMAINS and not any(
+        domain == allowed or domain.endswith(f".{allowed}")
+        for allowed in ALLOWED_DOMAINS
+    ):
+        raise ValueError(
+            "Dominio nao permitido. Confira ALLOWED_DOMAINS no .env."
+        )
 
 
 def get_price():
@@ -128,6 +153,8 @@ def validate_config():
 
     if missing:
         raise ValueError(f"Config faltando no .env: {', '.join(missing)}")
+
+    validate_product_url()
 
 
 def main():
