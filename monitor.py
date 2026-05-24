@@ -62,9 +62,9 @@ def get_price():
 
 def send_email(current_price):
     message = MIMEText(
-        f"O preco caiu para R$ {current_price:.2f}\n\nProduto: {URL}"
+        f"O preço caiu para R$ {current_price:.2f}\n\nProduto: {URL}"
     )
-    message["Subject"] = "Alerta de preco"
+    message["Subject"] = "Alerta de preço"
     message["From"] = EMAIL_FROM
     message["To"] = EMAIL_TO
 
@@ -99,10 +99,10 @@ def check_price():
         current_price = get_price()
 
         if current_price is None:
-            print("Preco nao encontrado.")
+            print("Preço nao encontrado.")
             return
 
-        print(f"Preco atual: R$ {current_price:.2f}")
+        print(f"Preço atual: R$ {current_price:.2f}")
         save_price_history(current_price)
 
         if current_price <= TARGET_PRICE:
@@ -110,7 +110,7 @@ def check_price():
     except requests.RequestException as error:
         print(f"Erro ao buscar pagina: {error}")
     except ValueError as error:
-        print(f"Erro ao converter preco: {error}")
+        print(f"Erro ao converter preço: {error}")
     except smtplib.SMTPException as error:
         print(f"Erro ao enviar email: {error}")
 
